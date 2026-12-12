@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <title>Líder Joven | Liderazgo juvenil en Colombia</title>
+  <meta name="description" content="Líder Joven es un espacio para jóvenes que quieren compartir ideas, tomar la iniciativa y participar en su comunidad. Encuéntranos en redes sociales.">
+  <link rel="canonical" href="https://liderjoven.org/">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="assets/logo-lider-joven.png">
+  <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Líder Joven">
+  <meta property="og:description" content="Un espacio para jóvenes que quieren compartir ideas, tomar la iniciativa y participar en su comunidad.">
+  <meta property="og:url" content="https://liderjoven.org/">
+  <meta property="og:image" content="https://liderjoven.org/assets/logo-lider-joven.png">
+  <meta property="og:image:width" content="384">
+  <meta property="og:image:height" content="384">
+  <meta property="og:image:alt" content="Monograma amarillo de Líder Joven sobre fondo negro">
+  <meta name="twitter:card" content="summary">
+  <style>
+    @font-face {
+      font-family: "Barlow Condensed";
+      src: url("assets/fonts/barlow-condensed-900.woff2") format("woff2");
+      font-weight: 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Inter;
+      src: url("assets/fonts/inter.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #111110;
+      --paper: #f5f3ec;
+      --accent: #ffcd00;
+      --silver: #c6c3bb;
+      --charcoal: #5d5a51;
+      --display: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+      --body: Inter, "Segoe UI", sans-serif;
+      color-scheme: dark;
+      scroll-behavior: smooth;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font: 400 1rem/1.6 var(--body); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    svg { display: block; flex: none; }
+    h1, h2, p { margin: 0; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    ::selection { background: var(--accent); color: var(--ink); }
+
+    .container { width: min(100% - 112px, 1280px); margin-inline: auto; }
+    .skip-link { position: absolute; z-index: 2; top: 12px; left: 12px; transform: translateY(-150%); background: var(--accent); color: var(--ink); padding: 10px 16px; }
+    .skip-link:focus { transform: none; }
+    .skip-link:focus-visible { outline-color: var(--paper); }
+
+    .site-header { border-bottom: 1px solid #ffffff23; }
+    .header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: none; }
+    .brand img { width: 44px; height: 44px; border: 1px solid #ffffff21; }
+    .brand-name { font: 900 1.45rem/.84 var(--display); letter-spacing: .025em; }
+    .brand-name span { display: block; }
+    .site-nav { display: flex; align-items: center; gap: clamp(20px, 4.1vw, 58px); }
+    .site-nav a, .back-top { display: inline-flex; min-height: 44px; align-items: center; gap: 9px; font-size: .875rem; font-weight: 600; }
+    .site-nav a { color: var(--silver); }
+    .site-nav a:hover, .back-top:hover { color: var(--accent); }
+
+    .hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; gap: clamp(32px, 6vw, 94px); padding-block: clamp(56px, 5vw, 78px) clamp(64px, 6vw, 92px); }
+    .eyebrow { display: flex; align-items: center; gap: 11px; font-size: .73rem; font-weight: 700; line-height: 1.4; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 21px; height: 2px; flex: none; background: currentColor; }
+    .hero .eyebrow { color: var(--accent); }
+    .hero h1 { font: 900 clamp(6.15rem, 11.8vw, 10.75rem)/.76 var(--display); text-transform: uppercase; letter-spacing: -.015em; margin: 28px 0 28px; }
+    .hero h1 span { display: block; }
+    .hero h1 span + span { color: var(--accent); }
+    .hero-description { max-width: 35ch; color: var(--silver); font-size: clamp(.97rem, 1.35vw, 1.12rem); line-height: 1.65; }
+    .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 52px; margin-top: 28px; padding: 10px 17px; background: var(--accent); color: var(--ink); font-weight: 700; font-size: .9rem; transition: background-color 160ms ease; }
+    .button:hover { background: var(--paper); }
+    .hero-visual { position: relative; isolation: isolate; margin: 0 12px 12px 0; }
+    .hero-visual::before { content: ""; position: absolute; inset: 12px -12px -12px 12px; z-index: -1; background: var(--accent); }
+    .hero-visual img { width: 100%; height: auto; aspect-ratio: 1.25; object-fit: cover; background: #3e3d39; }
+
+    .social-section { background: var(--paper); color: var(--ink); padding-block: clamp(56px, 6vw, 86px) clamp(64px, 7vw, 102px); }
+    .social-section :focus-visible { outline-color: var(--ink); }
+    .social-section .eyebrow { color: var(--charcoal); }
+    .social-section .eyebrow::before { background: var(--accent); }
+    .social-section h2 { margin-top: 9px; font: 900 clamp(3.4rem, 6.7vw, 6rem)/.95 var(--display); letter-spacing: -.014em; text-transform: uppercase; }
+    .social-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; margin: 28px 0 0; }
+    .social-list li { min-width: 0; }
+    .social-card { display: flex; align-items: center; gap: 15px; height: 100%; min-height: 103px; padding: 15px clamp(13px, 1.65vw, 24px); border: 1px solid #b8b4a9; transition: background-color 160ms ease, border-color 160ms ease; }
+    .social-card:hover { background: var(--accent); border-color: var(--ink); }
+    .social-icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; background: var(--ink); color: var(--paper); }
+    .social-meta { flex: 1; min-width: 0; }
+    .social-name, .social-handle { display: block; }
+    .social-name { font-weight: 700; line-height: 1.4; }
+    .social-handle { margin-top: 3px; color: var(--charcoal); font-size: .81rem; overflow-wrap: anywhere; }
+    .social-card:hover .social-handle { color: var(--ink); }
+    .social-arrow { align-self: flex-start; margin-top: 4px; }
+
+    .footer-inner { min-height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-brand { display: flex; align-items: center; gap: 11px; color: var(--silver); font-size: .875rem; }
+    .footer-brand img { width: 33px; height: 33px; }
+    .back-top { white-space: nowrap; }
+
+    @media (max-width: 980px) {
+      .container { width: calc(100% - 72px); }
+      .hero { gap: 35px; }
+      .hero h1 { font-size: clamp(5.8rem, 12vw, 8.2rem); }
+      .social-card { gap: 10px; }
+      .social-icon { width: 36px; height: 36px; }
+    }
+
+    @media (max-width: 720px) {
+      .container { width: calc(100% - 44px); }
+      .header-inner { min-height: 64px; }
+      .brand img { width: 37px; height: 37px; }
+      .brand-name { font-size: 1.28rem; }
+      .hero { grid-template-columns: 1fr; gap: 33px; padding-block: 48px 53px; }
+      .hero h1 { font-size: clamp(5.6rem, 17vw, 8.25rem); margin-block: 24px 22px; }
+      .button { margin-top: 22px; }
+      .hero-visual { margin: 0 8px 8px 0; }
+      .hero-visual::before { inset: 8px -8px -8px 8px; }
+      .social-list { grid-template-columns: 1fr; gap: 9px; margin-top: 22px; }
+      .social-card { min-height: 75px; padding: 12px 15px; gap: 13px; }
+      .social-icon { width: 40px; height: 40px; }
+      .social-arrow { align-self: center; margin-top: 0; }
+      .footer-inner { min-height: 77px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { scroll-behavior: auto; }
+      .button, .social-card { transition: none; }
+    }
+  </style>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <img src="assets/logo-lider-joven.png" alt="" width="44" height="44">
+        <span class="brand-name"><span>LÍDER</span> <span>JOVEN</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#redes">Redes sociales</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="container hero" aria-labelledby="titulo">
+      <div>
+        <p class="eyebrow">Liderazgo juvenil en Colombia</p>
+        <h1 id="titulo"><span>Líder</span> <span>Joven</span></h1>
+        <p class="hero-description">Un espacio para jóvenes que quieren compartir ideas, tomar la iniciativa y participar en su comunidad.</p>
+        <a class="button" href="#redes">
+          Encuéntranos en redes
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-7-7 7 7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/portada-1320.webp" srcset="assets/portada-720.webp 720w, assets/portada-1320.webp 1320w" sizes="(max-width: 720px) calc(100vw - 52px), (min-width: 1392px) 660px, 48vw" alt="Retrato ilustrativo en blanco y negro de tres jóvenes en una azotea" width="1320" height="1056" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="social-section" id="redes" aria-labelledby="redes-titulo">
+      <div class="container">
+        <p class="eyebrow">Redes sociales</p>
+        <h2 id="redes-titulo">Sigamos en contacto</h2>
+        <ul class="social-list">
+          <li>
+            <a class="social-card" href="https://www.facebook.com/profile.php?id=61597260819479">
+              <span class="social-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>
+              <span class="social-meta"><span class="social-name">Facebook</span><span class="social-handle">Líder Joven</span></span>
+              <svg class="social-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-card" href="https://www.instagram.com/contactoliderjoven/">
+              <span class="social-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+              <span class="social-meta"><span class="social-name">Instagram</span><span class="social-handle">@contactoliderjoven</span></span>
+              <svg class="social-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-card" href="https://www.tiktok.com/@contactoliderjoven">
+              <span class="social-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1v6a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3z"/></svg></span>
+              <span class="social-meta"><span class="social-name">TikTok</span><span class="social-handle">@contactoliderjoven</span></span>
+              <svg class="social-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p class="footer-brand"><img src="assets/logo-lider-joven.png" alt="" width="33" height="33"> Líder Joven · Colombia</p>
+      <a class="back-top" href="#inicio">
+        Volver arriba
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
